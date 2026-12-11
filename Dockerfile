@@ -13,6 +13,7 @@ RUN apk add --no-cache \
     curl \
     git \
     icu-dev \
+    linux-headers \
     libpng-dev \
     libjpeg-turbo-dev \
     libwebp-dev \
@@ -86,7 +87,8 @@ CMD ["web"]
 # ==============================================================================
 FROM base AS vendor-builder
 COPY . /var/www/html
-RUN if [ -f composer.json ]; then \
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && if [ -f composer.json ]; then \
         composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader; \
     fi
 
