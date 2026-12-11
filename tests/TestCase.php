@@ -26,6 +26,12 @@ abstract class TestCase extends LaravelTestCase
         return $app;
     }
 
+    public function json($method, $uri, array $data = [], array $headers = [], $options = 0)
+    {
+        // Empty API payloads are JSON objects rather than lists.
+        return parent::json($method, $uri, $data, $headers, $data === [] ? $options | JSON_FORCE_OBJECT : $options);
+    }
+
     protected function signInAs(string $role): User
     {
         Auth::forgetGuards();
