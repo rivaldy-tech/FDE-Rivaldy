@@ -1,0 +1,66 @@
+stages: [lint, test, build]
+
+.php_setup: &php_setup
+  - apk add --no-cache $PHPIZE_DEPS postgresql-dev icu-dev libzip-dev libpng-dev freetype-dev libjpeg-turbo-dev libwebp-dev git unzip curl
+  - docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp
+  - docker-php-ext-install -j2 pdo_pgsql pgsql intl zip gd bcmath exif pcntl
+  - pecl install redis && docker-php-ext-enable redis
+  - curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php
+  - php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+  - test -f composer.lock && composer install --no-interaction --prefer-dist
+
+pint:
+  stage: lint
+  image: php:8.4-cli-alpine
+  before_script: *php_setup
+  script:
+    - vendor/bin/pint --test
+
+prettier:
+  stage: lint
+  image: node:20-alpine
+  script:
+    - corepack enable && corepack prepare pnpm@9.15.9 --activate
+    - test -f pnpm-lock.yaml && pnpm install --frozen-lockfile
+    - pnpm exec prettier --check .
+
+phpunit:
+  stage: test
+  image: php:8.4-cli-alpine
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
+    - name: redis:7-alpine
+      alias: redis
+  variables:
+    POSTGRES_DB: bmp_test
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: test_only_password
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    DB_DATABASE: bmp_test
+    DB_USERNAME: postgres
+    DB_PASSWORD: test_only_password
+    REDIS_HOST: redis
+    APP_ENV: testing
+    APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+    CACHE_STORE: redis
+    SESSION_DRIVER: redis
+    QUEUE_CONNECTION: sync
+  before_script: *php_setup
+  script:
+    - php artisan test
+
+container_build:
+  stage: build
+  image: docker:27-cli
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: /certs
+    DOCKER_TLS_VERIFY: "1"
+    DOCKER_CERT_PATH: /certs/client
+  script:
+    - docker build --target prod -t bmp:ci .

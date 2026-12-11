@@ -1,0 +1,7 @@
+version: "3"
+http:
+  max_request_size: 6
+  uploads:
+    forbid:
+      - .php
+      - .phar

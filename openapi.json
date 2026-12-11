@@ -1,0 +1,3850 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BMP Catalog API",
+    "version": "1.0.0",
+    "description": "Protected requests use Sanctum. Cookie writes require CSRF. For cursor pagination, send meta.next_cursor or meta.prev_cursor with the same filters and sort."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": [
+
+      ]
+    },
+    {
+      "webSession": [
+
+      ]
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Check PostgreSQL and cache readiness",
+        "tags": [
+          "Health"
+        ],
+        "security": [
+
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/HealthSuccess"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Authenticate with a bearer token or web session",
+        "description": "Cookie mode requires a trusted Origin and the XSRF-TOKEN cookie value in the X-XSRF-TOKEN header. Call /sanctum/csrf-cookie first.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [
+
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/AuthenticateWithABearerTokenOrWebSession"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LoginSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "419": {
+            "$ref": "#/components/responses/Error419"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Get the current user",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke the current access token or end the web session",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GenericSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "summary": "Get visibility-scoped catalog counts, status breakdown and recent activity",
+        "tags": [
+          "Dashboard"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DashboardSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/user/profile": {
+      "get": {
+        "summary": "Read a user profile",
+        "tags": [
+          "Profile"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a user profile",
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAUserProfile"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a user profile",
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAUserProfile"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/user/avatar": {
+      "post": {
+        "summary": "Upload a JPEG, PNG or WebP avatar (2 MB, at least 150 × 150)",
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UploadAJpegPngOrWebpAvatarMbAtLeast"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove a profile avatar",
+        "tags": [
+          "Profile"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/users/{user}/profile": {
+      "parameters": [
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read a user profile",
+        "tags": [
+          "Profile"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a user profile",
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAUserProfile"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a user profile",
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAUserProfile"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/users/{user}/avatar": {
+      "parameters": [
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "post": {
+        "summary": "Upload a JPEG, PNG or WebP avatar (2 MB, at least 150 × 150)",
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UploadAJpegPngOrWebpAvatarMbAtLeast"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove a profile avatar",
+        "tags": [
+          "Profile"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProfileSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/users/{user}/roles": {
+      "parameters": [
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "put": {
+        "summary": "Replace another user’s predefined roles as super admin",
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/ReplaceAnotherUsersPredefinedRolesAsSuperAdmin"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GenericSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/books": {
+      "get": {
+        "summary": "List books",
+        "tags": [
+          "Books"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "published"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "publisher_ids[]",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "maxItems": 20
+            },
+            "description": "Repeat for each publisher."
+          },
+          {
+            "in": "query",
+            "name": "min_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "authors[0][id]",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": "Increment the index for additional author filters. Every author filter must match."
+          },
+          {
+            "in": "query",
+            "name": "authors[0][mode]",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "any",
+                "primary",
+                "coauthor"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a book",
+        "tags": [
+          "Books"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateABook"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/BookCreated"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/books/search": {
+      "get": {
+        "summary": "List books",
+        "tags": [
+          "Books"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "published"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "publisher_ids[]",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "maxItems": 20
+            },
+            "description": "Repeat for each publisher."
+          },
+          {
+            "in": "query",
+            "name": "min_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "authors[0][id]",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": "Increment the index for additional author filters. Every author filter must match."
+          },
+          {
+            "in": "query",
+            "name": "authors[0][mode]",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "any",
+                "primary",
+                "coauthor"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/books/{book}": {
+      "parameters": [
+        {
+          "name": "book",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get a book",
+        "tags": [
+          "Books"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a book",
+        "description": "For multipart clients, POST with _method=PATCH also supports replacing the image.",
+        "tags": [
+          "Books"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateABook"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a book",
+        "description": "For multipart clients, POST with _method=PATCH also supports replacing the image.",
+        "tags": [
+          "Books"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateABook"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a book",
+        "tags": [
+          "Books"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/DeleteABook"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GenericSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/authors": {
+      "get": {
+        "summary": "List authors",
+        "tags": [
+          "Authors"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "role",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "author",
+                "co-author"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "email",
+                "books_count",
+                "created_at",
+                "role"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AuthorListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a author",
+        "tags": [
+          "Authors"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateAAuthor"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/AuthorCreated"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/authors/search": {
+      "get": {
+        "summary": "List authors",
+        "tags": [
+          "Authors"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "role",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "author",
+                "co-author"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "email",
+                "books_count",
+                "created_at",
+                "role"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AuthorListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/authors/{author}": {
+      "parameters": [
+        {
+          "name": "author",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get a author",
+        "tags": [
+          "Authors"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AuthorSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a author",
+        "description": "For multipart clients, POST with _method=PATCH also supports replacing the image.",
+        "tags": [
+          "Authors"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAAuthor"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AuthorSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a author",
+        "description": "For multipart clients, POST with _method=PATCH also supports replacing the image.",
+        "tags": [
+          "Authors"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAAuthor"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AuthorSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a author",
+        "tags": [
+          "Authors"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/DeleteAAuthor"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GenericSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/publishers": {
+      "get": {
+        "summary": "List publishers",
+        "tags": [
+          "Publishers"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PublisherListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a publisher",
+        "tags": [
+          "Publishers"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateAPublisher"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/PublisherCreated"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/publishers/search": {
+      "get": {
+        "summary": "List publishers",
+        "tags": [
+          "Publishers"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PublisherListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/publishers/{publisher}": {
+      "parameters": [
+        {
+          "name": "publisher",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get a publisher",
+        "tags": [
+          "Publishers"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PublisherSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a publisher",
+        "tags": [
+          "Publishers"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAPublisher"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PublisherSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a publisher",
+        "tags": [
+          "Publishers"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateAPublisher"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PublisherSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a publisher",
+        "tags": [
+          "Publishers"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GenericSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/books/archived": {
+      "get": {
+        "summary": "List archived books as administrator",
+        "tags": [
+          "Books"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "published"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "publisher_ids[]",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "maxItems": 20
+            },
+            "description": "Repeat for each publisher."
+          },
+          {
+            "in": "query",
+            "name": "min_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "authors[0][id]",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": "Increment the index for additional author filters. Every author filter must match."
+          },
+          {
+            "in": "query",
+            "name": "authors[0][mode]",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "any",
+                "primary",
+                "coauthor"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/books/{book}/restore": {
+      "parameters": [
+        {
+          "name": "book",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "post": {
+        "summary": "Restore an archived book as administrator",
+        "tags": [
+          "Books"
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/RestoreAnArchivedBookAsAdministrator"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/authors/{author}/books": {
+      "parameters": [
+        {
+          "name": "author",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "List books associated with an author",
+        "tags": [
+          "Authors"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "published"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "publisher_ids[]",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "maxItems": 20
+            },
+            "description": "Repeat for each publisher."
+          },
+          {
+            "in": "query",
+            "name": "min_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9999999999.99
+            }
+          },
+          {
+            "in": "query",
+            "name": "authors[0][id]",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "description": "Increment the index for additional author filters. Every author filter must match."
+          },
+          {
+            "in": "query",
+            "name": "authors[0][mode]",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "any",
+                "primary",
+                "coauthor"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/BookListSuccess"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "webSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "bmp_session"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "nullable": true,
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ]
+      },
+      "Book": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "isbn": {
+            "type": "string",
+            "maxLength": 32,
+            "nullable": true
+          },
+          "isbn_normalized": {
+            "type": "string",
+            "maxLength": 32,
+            "nullable": true
+          },
+          "publisher_id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "publisher": {
+            "$ref": "#/components/schemas/Publisher"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "price": {
+            "type": "string",
+            "nullable": true
+          },
+          "cover_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "primary_author": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "author"
+                ]
+              },
+              "position": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0,
+                "maximum": 0
+              }
+            },
+            "nullable": true
+          },
+          "co_authors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "co-author"
+                  ]
+                },
+                "position": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 3
+                }
+              }
+            },
+            "maxItems": 3
+          },
+          "missing_primary_author": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "version"
+        ]
+      },
+      "Author": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 255
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "author",
+              "co-author"
+            ]
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 2000,
+            "nullable": true
+          },
+          "birth_date": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 2048,
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          },
+          "nationality": {
+            "type": "string",
+            "maxLength": 100,
+            "nullable": true
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "photo_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "books_count": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "books_url": {
+            "type": "string"
+          },
+          "books": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Book"
+            },
+            "maxItems": 15
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ]
+      },
+      "Publisher": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 2048,
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 50,
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 255
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "avatar_url": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "roles"
+        ]
+      }
+    },
+    "responses": {
+      "HealthSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "Unexpected server error",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Temporarily unavailable",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "LoginSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "$ref": "#/components/schemas/Profile"
+                    },
+                    "token": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "type": "string",
+                      "enum": [
+                        "Bearer"
+                      ]
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "user"
+                  ]
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Authentication required",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "Payload too large",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error419": {
+        "description": "CSRF validation failed",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "Validation failed",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Rate limit exceeded",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ProfileSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Profile"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Forbidden",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "GenericSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "DashboardSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "type": "object"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Not found",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Data conflict or update requires acknowledgement",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "BookListSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Book"
+                  }
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "BookCreated": {
+        "description": "Created",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Book"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "BookSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Book"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "AuthorListSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Author"
+                  }
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "AuthorCreated": {
+        "description": "Created",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Author"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "AuthorSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Author"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "PublisherListSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Publisher"
+                  }
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "PublisherCreated": {
+        "description": "Created",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Publisher"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      "PublisherSuccess": {
+        "description": "OK",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "data": {
+                  "$ref": "#/components/schemas/Publisher"
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "success",
+                "data",
+                "meta"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "AuthenticateWithABearerTokenOrWebSession": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                "password": {
+                  "type": "string",
+                  "maxLength": 72,
+                  "format": "password"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "token",
+                    "session"
+                  ]
+                },
+                "device_name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "remember": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "email",
+                "password"
+              ]
+            }
+          }
+        }
+      },
+      "UpdateAUserProfile": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                "bio": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name",
+                "email"
+              ]
+            }
+          }
+        }
+      },
+      "UploadAJpegPngOrWebpAvatarMbAtLeast": {
+        "required": true,
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "avatar": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "required": [
+                "avatar"
+              ]
+            }
+          }
+        }
+      },
+      "ReplaceAnotherUsersPredefinedRolesAsSuperAdmin": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "super_admin",
+                      "admin",
+                      "editor",
+                      "viewer"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "roles"
+              ]
+            }
+          }
+        }
+      },
+      "CreateABook": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "isbn": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "nullable": true
+                },
+                "publisher_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "published"
+                  ]
+                },
+                "primary_author_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "co_author_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  },
+                  "maxItems": 3
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9999999999.99,
+                  "nullable": true
+                },
+                "pages": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "nullable": true
+                },
+                "publication_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 5000,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "title",
+                "publisher_id",
+                "primary_author_id"
+              ]
+            }
+          },
+          "multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "isbn": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "nullable": true
+                },
+                "publisher_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "published"
+                  ]
+                },
+                "primary_author_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "co_author_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  },
+                  "maxItems": 3
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9999999999.99,
+                  "nullable": true
+                },
+                "pages": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "nullable": true
+                },
+                "publication_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 5000,
+                  "nullable": true
+                },
+                "cover": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "required": [
+                "title",
+                "publisher_id",
+                "primary_author_id"
+              ]
+            }
+          }
+        }
+      },
+      "UpdateABook": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "isbn": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "nullable": true
+                },
+                "publisher_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "published"
+                  ]
+                },
+                "primary_author_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "co_author_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  },
+                  "maxItems": 3
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9999999999.99,
+                  "nullable": true
+                },
+                "pages": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "nullable": true
+                },
+                "publication_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 5000,
+                  "nullable": true
+                },
+                "version": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 64
+                },
+                "overwrite": {
+                  "type": "boolean"
+                },
+                "remove_cover": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "version"
+              ]
+            }
+          },
+          "multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "isbn": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "nullable": true
+                },
+                "publisher_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "published"
+                  ]
+                },
+                "primary_author_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "co_author_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  },
+                  "maxItems": 3
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9999999999.99,
+                  "nullable": true
+                },
+                "pages": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "nullable": true
+                },
+                "publication_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 5000,
+                  "nullable": true
+                },
+                "version": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 64
+                },
+                "overwrite": {
+                  "type": "boolean"
+                },
+                "remove_cover": {
+                  "type": "boolean"
+                },
+                "cover": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "required": [
+                "version"
+              ]
+            }
+          }
+        }
+      },
+      "DeleteABook": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "confirmed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "confirmed"
+              ]
+            }
+          }
+        }
+      },
+      "CreateAAuthor": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "author",
+                    "co-author"
+                  ]
+                },
+                "bio": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "nullable": true
+                },
+                "birth_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "nullable": true
+                },
+                "website": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "nullable": true
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "nullable": true
+                },
+                "nationality": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name",
+                "email"
+              ]
+            }
+          },
+          "multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "author",
+                    "co-author"
+                  ]
+                },
+                "bio": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "nullable": true
+                },
+                "birth_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "nullable": true
+                },
+                "website": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "nullable": true
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "nullable": true
+                },
+                "nationality": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "nullable": true
+                },
+                "photo": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "required": [
+                "name",
+                "email"
+              ]
+            }
+          }
+        }
+      },
+      "UpdateAAuthor": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "author",
+                    "co-author"
+                  ]
+                },
+                "bio": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "nullable": true
+                },
+                "birth_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "nullable": true
+                },
+                "website": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "nullable": true
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "nullable": true
+                },
+                "nationality": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "nullable": true
+                },
+                "acknowledge_impact": {
+                  "type": "boolean"
+                },
+                "remove_photo": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "author",
+                    "co-author"
+                  ]
+                },
+                "bio": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "nullable": true
+                },
+                "birth_date": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "nullable": true
+                },
+                "website": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "nullable": true
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "nullable": true
+                },
+                "nationality": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "nullable": true
+                },
+                "acknowledge_impact": {
+                  "type": "boolean"
+                },
+                "remove_photo": {
+                  "type": "boolean"
+                },
+                "photo": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DeleteAAuthor": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "detach_coauthors": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "confirmed"
+              ]
+            }
+          }
+        }
+      },
+      "CreateAPublisher": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "nullable": true
+                },
+                "website": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "maxLength": 50,
+                  "nullable": true
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 1000,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        }
+      },
+      "UpdateAPublisher": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "nullable": true
+                },
+                "website": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "maxLength": 50,
+                  "nullable": true
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 1000,
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "RestoreAnArchivedBookAsAdministrator": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "primary_author_id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "co_author_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  },
+                  "maxItems": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
